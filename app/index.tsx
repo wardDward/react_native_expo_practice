@@ -1,22 +1,7 @@
-import { router } from "expo-router";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Redirect } from "expo-router";
 
 export default function Index() {
-  return (
-    <View style={styles.root_container}>
-     <Pressable onPress={() => router.push('/pages/(auth)/Login')}>
-      <Text>Go to Login</Text>
-     </Pressable>
-    </View>
-  );
+  return (<Redirect href={'/screens/welcome/Welcome'}/>);
 }
-
-const styles = StyleSheet.create({
-  root_container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center'
-  }
-})
 
 
