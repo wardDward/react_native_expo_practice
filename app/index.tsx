@@ -1,7 +1,7 @@
 import { Redirect } from "expo-router";
 
 export default function Index() {
-  return (<Redirect href={'/screens/welcome/Welcome'}/>);
+  return (<Redirect href={'/screens/(auth)/Login'}/>);
 }
 
 

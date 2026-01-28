@@ -1,7 +1,8 @@
+import Logo from "@/app/component/Logo";
+import { colors } from "@/themes/colors";
 import React from "react";
-import { Alert, Image, Platform, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { Alert, Platform, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Logo from '../../../assets/images/common/logo.png';
 
 export default function Login() {
     const [email, onChangeEmail] = React.useState('')
@@ -16,11 +17,8 @@ export default function Login() {
     return (
         <SafeAreaView style={styles.root_container}>
             {/* header */}
-            <View>
-                <Image source={Logo} style={styles.logo} />
-            </View>
+            <Logo/>
             <View style={{ width: containerWidth }}>
-
                 {/* body */}
                 <View style={styles.form_container}>
                     <View style={styles.form_group}>
@@ -64,7 +62,7 @@ const styles = StyleSheet.create({
     form_group: {
     },
     label: {
-        color: '#585858',
+        color: colors.darkGray,
         fontSize: 16
     },
     input: {
@@ -73,24 +71,24 @@ const styles = StyleSheet.create({
         paddingHorizontal: 10,
         borderRadius: 8,
         borderWidth: 1,
-        borderColor: '#797979',
+        borderColor: colors.lightGray,
         width: '100%'
     },
     login_btn: {
         width: '100%',
-        backgroundColor: 'blue',
+        backgroundColor: colors.mintGreen,
         paddingVertical: 10,
         borderRadius: 5
     },
     login_txt: {
-        color: '#FFFFFF',
+        color: colors.mainWhite,
         textAlign: 'center',
         fontSize: 17,
         fontWeight: 'bold',
         letterSpacing: 1
     },
     login_btn_pressed: {
-        backgroundColor: '#031fbd',
+        backgroundColor: colors.darkMintGreen,
     }
 
 })
