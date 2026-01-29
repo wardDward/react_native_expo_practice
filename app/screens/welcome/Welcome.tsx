@@ -5,11 +5,12 @@ import { Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-na
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Welcome() {
-    const { width, height } = useWindowDimensions()
-    const btnWidth = width * 0.4
+    const { width } = useWindowDimensions()
+    const btnWidth = Math.min(width * 0.4, 240)
+    const paddingContainer = Math.min(width * 1,25)
     return (
         <SafeAreaView style={{ flex: 1 }}>
-            <View style={styles.container}>
+            <View style={[styles.container, {padding: paddingContainer}]}>
                 <Logo />
                 <View style={styles.bottomContainer}>
                     <Text style={styles.labelHeader}>Get Started</Text>
@@ -58,10 +59,9 @@ const styles = StyleSheet.create({
         height: '100%',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        padding: 30,
     },
     bottomContainer: {
-        gap: 30
+        gap: 25
     },
     labelHeader: {
         fontSize: 20,
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     },
     btn: {
         paddingHorizontal: 20,
-        paddingVertical: 15,
+        paddingVertical: 12,
         borderRadius: 20,
     },
     btnText: {
