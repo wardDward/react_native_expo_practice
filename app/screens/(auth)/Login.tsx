@@ -7,8 +7,9 @@ import { SafeAreaView } from "react-native-safe-area-context";
 export default function Login() {
     const [email, onChangeEmail] = React.useState('')
     const [password, onChangePassword] = React.useState('')
-    const { width, height } = useWindowDimensions();
-    const containerWidth = width * 0.8
+    const { width } = useWindowDimensions();
+    // use 90% of with but never go wider than 420px
+    const containerWidth = Math.min(width * 0.9, 420);
     const alertMessage = (message: string) => {
         if (Platform.OS === 'android' || Platform.OS === 'ios') {
             Alert.alert('Alert', message)
@@ -17,7 +18,7 @@ export default function Login() {
     return (
         <SafeAreaView style={styles.root_container}>
             {/* header */}
-            <Logo/>
+            <Logo />
             <View style={{ width: containerWidth }}>
                 {/* body */}
                 <View style={styles.form_container}>
