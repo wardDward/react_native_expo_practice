@@ -1,10 +1,11 @@
 import Logo from "@/app/component/Logo";
 import { colors } from "@/themes/colors";
 import React from "react";
-import { Alert, Platform, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { Alert, Platform, StyleSheet, Text, TextInput, TouchableOpacity, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Login() {
+    const [focusedInput, setFocusedInput] = React.useState<null | 'email' | 'password'>(null)
     const [email, onChangeEmail] = React.useState('')
     const [password, onChangePassword] = React.useState('')
     const { width } = useWindowDimensions();
@@ -24,21 +25,36 @@ export default function Login() {
                 <View style={styles.form_container}>
                     <View style={styles.form_group}>
                         <Text style={styles.label}>Email</Text>
-                        <TextInput onChangeText={onChangeEmail} value={email} style={styles.input} placeholder="Enter email" />
+                        <TextInput
+                            onChangeText={onChangeEmail}
+                            value={email}
+                            style={[
+                                styles.input,
+                                focusedInput === 'email' && styles.inputFocused
+                            ]}
+                            onFocus={() => setFocusedInput('email')}
+                            onBlur={() => setFocusedInput(null)}
+                            placeholder="Enter email" />
                     </View>
                     <View style={styles.form_group}>
                         <Text style={styles.label}>Password</Text>
-                        <TextInput onChangeText={onChangePassword} value={password} style={styles.input} placeholder="Enter password" />
+                        <TextInput
+                            onChangeText={onChangePassword}
+                            value={password}
+                            onFocus={() => setFocusedInput('password')}
+                            onBlur={() => setFocusedInput(null)}
+                            style={[
+                                styles.input,
+                                 focusedInput === 'password' && styles.inputFocused
+                            ]}
+                            placeholder="Enter password" />
                     </View>
-                    <Pressable
-                        onPress={() => alertMessage('sign in')}
-                        style={({ pressed }) => [
-                            styles.login_btn,
-                            pressed ? styles.login_btn_pressed : ''
-                        ]}
-                    >
+                    <TouchableOpacity style={styles.forgot_password}>
+                        <Text style={styles.forgot_passwordTxt}>Forgot Password?</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.login_btn}>
                         <Text style={styles.login_txt}>Log In</Text>
-                    </Pressable>
+                    </TouchableOpacity>
                 </View>
             </View>
         </SafeAreaView>
@@ -75,21 +91,29 @@ const styles = StyleSheet.create({
         borderColor: colors.lightGray,
         width: '100%'
     },
+    inputFocused: {
+        borderWidth: 2,
+        borderColor: colors.mainBlack
+    },
+    forgot_password: {
+        alignItems: 'flex-end'
+    },
+    forgot_passwordTxt: {
+        color: colors.mainBlack
+    },
     login_btn: {
         width: '100%',
-        backgroundColor: colors.mintGreen,
+        backgroundColor: 'transparent',
         paddingVertical: 10,
-        borderRadius: 5
+        borderRadius: 5,
+        borderColor: colors.mainBlack,
+        borderWidth: 1
     },
     login_txt: {
-        color: colors.mainWhite,
+        color: colors.mainBlack,
         textAlign: 'center',
         fontSize: 17,
         fontWeight: 'bold',
         letterSpacing: 1
     },
-    login_btn_pressed: {
-        backgroundColor: colors.darkMintGreen,
-    }
-
 })
